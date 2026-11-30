@@ -3,11 +3,13 @@ package org.firstinspires.ftc.teamcode.opmodes.teleop;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.teamcode.robot_modules.Module;
 import org.firstinspires.ftc.teamcode.robot_modules.drive.Mecanum;
 import org.firstinspires.ftc.teamcode.robot_modules.flowers.FlowerCollectors;
 import org.firstinspires.ftc.teamcode.robot_modules.Intake;
 import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
+import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.SimpleShooter;
 import org.firstinspires.ftc.teamcode.robot_modules.drive.Tank;
@@ -15,7 +17,8 @@ import org.firstinspires.ftc.teamcode.robot_modules.drive.Tank;
 @TeleOp(name = "Starter Bot Drive", group = "Drive")
 public class StarterBotDrive extends OpMode {
     public RunModule drive, intake, transition, shooter, flowerCollector;
-    private RunModule[] modules;
+    private Module[] modules;
+
     private double[] pidf = new double[]{0.003, 0.123, 0, 0};
     private boolean shooterRunning = false;
     @Override

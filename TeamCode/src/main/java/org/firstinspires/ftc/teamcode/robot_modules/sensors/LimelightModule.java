@@ -78,6 +78,12 @@ public class LimelightModule extends Module<Boolean> {
         }
     }
 
+    public double getFlywheelSpeed() {
+        double distance = getDistance();
+        // Implement regression math later to return the optimum flywheel speed.
+        return distance;
+    }
+
     public double getYaw() {
         return tagResult.getTx();
     }

@@ -9,7 +9,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
 public class ServoTransition extends RunModule<Boolean[]> {
     private CRServo transition;
     public ServoTransition(HardwareMap hardwareMap, String name){
-        transition = hardwareMap.get(CRServo.class, "transition");
+        transition = hardwareMap.get(CRServo.class, name);
     }
     @Override
     public void run(Boolean servoButtons[]) {

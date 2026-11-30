@@ -16,7 +16,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @TeleOp (name = "gregDrive")
 public class GregoryDrive extends OpMode {
-    public RunModule drive, intake, deployableRamp, adjustableOuttake, motorTransition;
+    public RunModule drive, intake, deployableRamp, adjustableOuttake, motorTransition, servoLeft, servoRight;
     public Module limelight;
     private Module[] modules;
     private final double TRIGGER_THRESHOLD = 0.62;
@@ -30,6 +30,8 @@ public class GregoryDrive extends OpMode {
         adjustableOuttake = new AdjustableOuttakeManual(hardwareMap, "flywheel", "hood", "gap", "yaw", "limelight");
         motorTransition = new MotorTransition(hardwareMap, "transitionMotor");
         limelight = new LimelightModule(hardwareMap, "limelight");
+        servoLeft = new ServoTransition(hardwareMap, "servoLeft");
+        servoRight = new ServoTransition(hardwareMap, "servoRight");
         //servoTransition = new ServoTransition(hardwareMap, "transitionServo");
         modules = new Module[]{drive, intake, deployableRamp, adjustableOuttake, motorTransition, limelight};
     }
@@ -42,7 +44,8 @@ public class GregoryDrive extends OpMode {
         deployableRamp.run(gamepad2.right_trigger > TRIGGER_THRESHOLD);
         adjustableOuttake.run(gamepad2);
         motorTransition.run(new Boolean[]{gamepad2.x, gamepad2.y});
-        //servoTransition.run(new Boolean[]{gamepad2.x, gamepad2.y});
+        servoLeft.run(new Boolean[]{gamepad2.x, gamepad2.y});
+        servoRight.run(new Boolean[]{gamepad2.y, gamepad2.x});
         Module.postTelemetries(modules, telemetry);
     }
 

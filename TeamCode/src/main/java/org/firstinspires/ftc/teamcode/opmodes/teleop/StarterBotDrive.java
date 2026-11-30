@@ -17,6 +17,8 @@ import org.firstinspires.ftc.teamcode.robot_modules.drive.Tank;
 @TeleOp(name = "Starter Bot Drive", group = "Drive")
 public class StarterBotDrive extends OpMode {
     public RunModule drive, intake, transition, shooter, flowerCollector;
+
+    public Module limelight;
     private Module[] modules;
 
     private double[] pidf = new double[]{0.003, 0.123, 0, 0};
@@ -28,13 +30,15 @@ public class StarterBotDrive extends OpMode {
         intake = new Intake(hardwareMap, "intake");
         transition = new ServoTransition(hardwareMap, "transition");
         shooter = new Flywheel(hardwareMap, "outtake");
+        limelight = new LimelightModule(hardwareMap, "limelight");
         flowerCollector = new FlowerCollectors(hardwareMap, new String[]{"left_intake", "right_intake"});
-        modules = new RunModule[]{drive, intake, transition, shooter, flowerCollector};
+        modules = new Module[]{drive, intake, transition, shooter, flowerCollector, limelight};
         ((Flywheel)shooter).setPIDF(pidf);
     }
     @Override
     public void loop(){
         drive.run(gamepad1);
+        ((LimelightModule)limelight).aprilTag();
         transition.run(new Boolean[]{false, gamepad2.x});
         intake.run(gamepad2.left_trigger);
         shooter.run(shooterRunning);

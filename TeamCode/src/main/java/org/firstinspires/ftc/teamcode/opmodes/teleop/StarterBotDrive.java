@@ -9,6 +9,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.flowers.FlowerCollectors;
 import org.firstinspires.ftc.teamcode.robot_modules.Intake;
 import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
+import org.firstinspires.ftc.teamcode.robot_modules.outtake.FlywheelManual;
 import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.SimpleShooter;
@@ -29,11 +30,10 @@ public class StarterBotDrive extends OpMode {
         drive = new Mecanum(hardwareMap, "frontRight", "backRight", "frontLeft", "backLeft");
         intake = new Intake(hardwareMap, "intake");
         transition = new ServoTransition(hardwareMap, "transition");
-        shooter = new Flywheel(hardwareMap, "outtake");
+        shooter = new FlywheelManual(hardwareMap, "outtake");
         limelight = new LimelightModule(hardwareMap, "limelight");
         flowerCollector = new FlowerCollectors(hardwareMap, new String[]{"left_intake", "right_intake"});
         modules = new Module[]{drive, intake, transition, shooter, flowerCollector, limelight};
-        ((Flywheel)shooter).setPIDF(pidf);
     }
     @Override
     public void loop(){
@@ -48,10 +48,10 @@ public class StarterBotDrive extends OpMode {
         flowerCollector.run(gamepad2.a);
         RunModule.postTelemetries(modules, telemetry);
         if (gamepad2.dpadUpWasPressed()) {
-            ((Flywheel)shooter).setTargetRPM(Math.min(6000, ((Flywheel)shooter).getTargetRPM()+100));
+            ((FlywheelManual)shooter).setTargetRPM(Math.min(6000, ((FlywheelManual)shooter).getTargetRPM()+100));
         }
         if (gamepad2.dpadDownWasPressed()) {
-            ((Flywheel)shooter).setTargetRPM(Math.max(0, ((Flywheel)shooter).getTargetRPM()-100));
+            ((FlywheelManual)shooter).setTargetRPM(Math.max(0, ((FlywheelManual)shooter).getTargetRPM()-100));
         }
     }
     @Override

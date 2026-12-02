@@ -16,7 +16,6 @@ import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 
 public class Flywheel extends RunModule<Boolean> {
     DcMotorEx flywheel;
-    LimelightModule limelight;
     private final int TICKS_PER_REV = 28;
     private double[] pidf = new double[]{0, 0, 0, 0};
     PIDFController launchControls;
@@ -29,16 +28,14 @@ public class Flywheel extends RunModule<Boolean> {
         flywheel.setDirection(DcMotorSimple.Direction.FORWARD);
         flywheel.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         flywheel.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        limelight = new LimelightModule(hardwareMap, "limelight");
     }
 
     @Override
-    public void run(Boolean parameter) {
-        targetRPM = (int) limelight.getFlywheelSpeed();
+    public void run(Boolean run) {
         DcMotorEx shooter = flywheel;
         double outputPower = 0;
         double currentRPM = ticksPerSecondToRPM(shooter.getVelocity());
-        if (parameter) {
+        if (run) {
             outputPower = launchControls.calculate(currentRPM, targetRPM);
         } else {
             outputPower = 0;
@@ -62,7 +59,7 @@ public class Flywheel extends RunModule<Boolean> {
         return tps * 60.0 / TICKS_PER_REV;
     }
 
-    public boolean launchersAtSpeed(double target) {
+    public boolean launcherAtSpeed(double target) {
         double flywheelRpm = abs(ticksPerSecondToRPM(flywheel.getVelocity()));
 
         double flywheelDist = flywheelRpm - target;

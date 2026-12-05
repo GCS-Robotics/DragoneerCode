@@ -93,7 +93,5 @@ public class LimelightModule extends Module<Boolean> {
     @Override
     public void postTelemetry(Telemetry telemetry) {
         telemetry.addData("Distance: ", getDistance());
-        telemetry.addData("Angle: ", getAngleRads(0.383972435, 0.785398));
-        telemetry.addData("Velocity: ", getVelocity(getAngleRads(0.383972435, 0.785398)));
     }
 }

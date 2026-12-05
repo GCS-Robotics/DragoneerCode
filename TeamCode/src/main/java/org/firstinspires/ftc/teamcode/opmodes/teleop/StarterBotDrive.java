@@ -40,7 +40,7 @@ public class StarterBotDrive extends OpMode {
         drive.run(gamepad1);
         ((LimelightModule)limelight).aprilTag();
         transition.run(new Boolean[]{false, gamepad2.x});
-        intake.run(gamepad2.left_trigger);
+        intake.run(gamepad2.left_trigger > 0.1);
         shooter.run(shooterRunning);
         if(gamepad2.bWasPressed()){
             shooterRunning = !shooterRunning;

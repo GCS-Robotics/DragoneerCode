@@ -34,7 +34,7 @@ public class LimelightModule extends Module<Boolean> {
     public void aprilTag(){
         tagResult = limelight.getLatestResult();
     }
-    private double getDistance(){
+    private double getDistance() {
         ty = -tagResult.getTy();
         distanceFloor = (GOAL_HEIGHT - CAMERA_HEIGHT) / Math.tan(MOUNTING_ANGLE + Math.toRadians(ty));
         distance = Math.sqrt(Math.pow(distanceFloor, 2) + Math.pow(GOAL_HEIGHT - CAMERA_HEIGHT, 2));

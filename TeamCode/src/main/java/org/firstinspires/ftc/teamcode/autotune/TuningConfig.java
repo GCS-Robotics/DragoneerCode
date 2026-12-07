@@ -22,7 +22,7 @@ public class TuningConfig {
     // ---- Hardware -------------------------------------------------------
 
     /** Hardware configuration name of the motor (e.g. "shooter", "arm"). */
-    public static String MOTOR_NAME = "motor";
+    public static String MOTOR_NAME = "shooter";
 
     /** Hardware configuration name of the second motor for the dual-velocity tuner. */
     public static String MOTOR_NAME_2 = "motor2";
@@ -60,7 +60,7 @@ public class TuningConfig {
     // ---- Position tuner -------------------------------------------------
 
     /** Target offset from the motor's start position in encoder ticks. */
-    public static double POSITION_TARGET_TICKS = 400;
+    public static double POSITION_TARGET_TICKS = 0;
 
     /** Relay deadband for the position tuner in encoder ticks. */
     public static double POSITION_HYSTERESIS_TICKS = 10;
@@ -87,7 +87,7 @@ public class TuningConfig {
      * Converted to ticks/sec internally using TICKS_PER_REV:
      *   ticks/sec = (TARGET_RPM * TICKS_PER_REV) / 60.0
      */
-    public static double TARGET_RPM = 2800;
+    public static double TARGET_RPM = 3000;
 
     /**
      * Relay deadband for the velocity tuner in RPM.

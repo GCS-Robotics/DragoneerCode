@@ -12,8 +12,8 @@ public class LimelightModule extends Module<Boolean> {
     Limelight3A limelight;
     private LLResult ballResult;
     private LLResult tagResult;
-    final int APRILTAG_PIPELINE = 0;
-    final int BALL_PIPELINE = 1;
+    final int APRILTAG_PIPELINE = 2;
+    final int BALL_PIPELINE = 0;
     double distanceFloor;
     double distance;
     double ty;

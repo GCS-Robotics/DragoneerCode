@@ -38,7 +38,7 @@ public class LimelightModule extends Module<Boolean> {
         ty = -tagResult.getTy();
         distanceFloor = (GOAL_HEIGHT - CAMERA_HEIGHT) / Math.tan(MOUNTING_ANGLE + Math.toRadians(ty));
         distance = Math.sqrt(Math.pow(distanceFloor, 2) + Math.pow(GOAL_HEIGHT - CAMERA_HEIGHT, 2));
-        return distance;
+        return distanceFloor;
     }
     private double getXDistance(){
         return distanceFloor;

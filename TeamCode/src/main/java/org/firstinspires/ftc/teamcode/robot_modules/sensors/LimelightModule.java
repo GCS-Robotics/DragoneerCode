@@ -16,6 +16,7 @@ public class LimelightModule extends Module<Boolean> {
     final int BALL_PIPELINE = 0;
     double distanceFloor;
     double distance;
+    double speed;
     double ty;
     boolean hasTarget;
     final double GOAL_HEIGHT = 1.3716;
@@ -80,9 +81,9 @@ public class LimelightModule extends Module<Boolean> {
     }
 
     public double getFlywheelSpeed() {
-        double distance = getDistance();
         // Implement regression math later to return the optimum flywheel speed.
-        return distance;
+        speed = (Math.pow(-72400.3868 * getDistance(), 3)) + (Math.pow(142840.287 * getDistance(), 2)) + (-92160.4303 * getDistance()) + 22318.9886;
+        return speed;
     }
 
     public double getYaw() {
@@ -94,4 +95,6 @@ public class LimelightModule extends Module<Boolean> {
     public void postTelemetry(Telemetry telemetry) {
         telemetry.addData("Distance: ", getDistance());
     }
+
+
 }

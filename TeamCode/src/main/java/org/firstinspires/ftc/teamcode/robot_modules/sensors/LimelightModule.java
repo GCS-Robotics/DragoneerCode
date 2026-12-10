@@ -82,7 +82,7 @@ public class LimelightModule extends Module<Boolean> {
 
     public double getFlywheelSpeed() {
         // Implement regression math later to return the optimum flywheel speed.
-        speed = (Math.pow(-72400.3868 * getDistance(), 3)) + (Math.pow(142840.287 * getDistance(), 2)) + (-92160.4303 * getDistance()) + 22318.9886;
+        speed = Math.min(6000, Math.max(((Math.pow(-72400.3868 * getDistance(), 3)) + (Math.pow(142840.287 * getDistance(), 2)) + (-92160.4303 * getDistance()) + 22318.9886), 0));
         return speed;
     }
 

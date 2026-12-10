@@ -104,6 +104,7 @@ public class LimelightModule extends Module<Boolean> {
     @Override
     public void postTelemetry(Telemetry telemetry) {
         telemetry.addData("Distance: ", getDistance());
+        telemetry.addData("TargetRPM: ", getFlywheelSpeed());
     }
 
 

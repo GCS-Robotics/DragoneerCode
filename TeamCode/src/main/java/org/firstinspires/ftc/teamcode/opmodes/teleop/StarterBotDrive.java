@@ -22,7 +22,6 @@ public class StarterBotDrive extends OpMode {
     public Module limelight;
     private Module[] modules;
 
-    private double[] pidf = new double[]{0.003, 0.123, 0, 0};
     private boolean shooterRunning = false;
     @Override
     public void init(){

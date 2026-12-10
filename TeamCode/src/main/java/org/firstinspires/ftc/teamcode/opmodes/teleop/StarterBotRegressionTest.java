@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.SimpleShooter;
 import org.firstinspires.ftc.teamcode.robot_modules.drive.Tank;
 
-@TeleOp(name = "Starter Bot Drive", group = "Drive")
+@TeleOp(name = "StarterBotRegression", group = "Drive")
 public class StarterBotRegressionTest extends OpMode {
     public RunModule drive, intake, transition, shooter, flowerCollector;
 

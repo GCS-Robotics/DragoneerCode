@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 public class Flywheel extends RunModule<Boolean> {
     DcMotorEx flywheel;
     private final int TICKS_PER_REV = 28;
-    private double[] pidf = new double[]{0.002, 0.25, 0.005, 0};
+    private double[] pidf = new double[]{0.03820, 0, 0.00534, 0.000365};
     PIDFController launchControls;
     private int targetRPM = 2000;
     private final int TARGET_LEEWAY = 10;

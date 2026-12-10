@@ -41,13 +41,13 @@ public class StarterBotRegressionTest extends OpMode {
         ((LimelightModule)limelight).aprilTag();
         transition.run(new Boolean[]{false, gamepad2.x});
         intake.run(gamepad2.left_trigger > 0.1);
+        ((Flywheel)shooter).setTargetRPM((int) (Math.min(6000, ((LimelightModule) limelight).getFlywheelSpeed())));
         shooter.run(shooterRunning);
         if(gamepad2.bWasPressed()){
             shooterRunning = !shooterRunning;
         }
         flowerCollector.run(gamepad2.a);
         RunModule.postTelemetries(modules, telemetry);
-        ((Flywheel)shooter).setTargetRPM((int) Math.min(6000, ((LimelightModule) limelight).getFlywheelSpeed()));
 
     }
     @Override

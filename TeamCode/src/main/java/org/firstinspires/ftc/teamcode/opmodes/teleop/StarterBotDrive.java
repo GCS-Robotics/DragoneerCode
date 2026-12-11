@@ -47,10 +47,10 @@ public class StarterBotDrive extends OpMode {
         flowerCollector.run(gamepad2.a);
         RunModule.postTelemetries(modules, telemetry);
         if (gamepad2.dpadUpWasPressed()) {
-            ((FlywheelManual)shooter).setTargetRPM(Math.min(6000, ((FlywheelManual)shooter).getTargetRPM()+100));
+            ((FlywheelManual)shooter).setTargetRPM(Math.min(6000, ((FlywheelManual)shooter).getTargetRPM()+50));
         }
         if (gamepad2.dpadDownWasPressed()) {
-            ((FlywheelManual)shooter).setTargetRPM(Math.max(0, ((FlywheelManual)shooter).getTargetRPM()-100));
+            ((FlywheelManual)shooter).setTargetRPM(Math.max(0, ((FlywheelManual)shooter).getTargetRPM()-50));
         }
     }
     @Override

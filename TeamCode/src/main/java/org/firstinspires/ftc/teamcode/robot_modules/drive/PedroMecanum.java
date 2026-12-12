@@ -19,13 +19,12 @@ public class PedroMecanum extends Drive<Gamepad> {
     }
     @Override
     public void run(Gamepad gamepad) {
-        DrivePowers powers = ManualDrive.fieldCentric(
+        ManualDrive.driveOrHold(
+                follower,
                 -gamepad.left_stick_y,
                 -gamepad.left_stick_x,
-                -gamepad.right_stick_x,
-                follower.pose().heading()
+                -gamepad.right_stick_x
         );
-        ManualDrive.driveOrHold(follower, powers);
         follower.update();
     }
 

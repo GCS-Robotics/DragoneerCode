@@ -49,13 +49,13 @@ public class TuningConfig {
     public static double RELAY_AMPLITUDE = 0.5;
 
     /** Number of full oscillation cycles to average for Ku and Tu. */
-    public static int CYCLES_TO_COLLECT = 6;
+    public static int CYCLES_TO_COLLECT = 10;
 
     /** Number of initial settling cycles to discard before averaging. */
     public static int CYCLES_TO_IGNORE = 2;
 
     /** Relay test safety timeout in seconds. */
-    public static double RELAY_TEST_TIMEOUT_S = 15.0;
+    public static double RELAY_TEST_TIMEOUT_S = 120.0;
 
     // ---- Position tuner -------------------------------------------------
 

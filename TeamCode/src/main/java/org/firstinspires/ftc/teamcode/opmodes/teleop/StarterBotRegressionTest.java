@@ -6,14 +6,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.robot_modules.Module;
 import org.firstinspires.ftc.teamcode.robot_modules.drive.Mecanum;
 import org.firstinspires.ftc.teamcode.robot_modules.flowers.FlowerCollectors;
-import org.firstinspires.ftc.teamcode.robot_modules.Intake;
+import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
-import org.firstinspires.ftc.teamcode.robot_modules.outtake.FlywheelManual;
 import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
-import org.firstinspires.ftc.teamcode.robot_modules.outtake.SimpleShooter;
-import org.firstinspires.ftc.teamcode.robot_modules.drive.Tank;
 
 @TeleOp(name = "StarterBotRegression", group = "Drive")
 public class StarterBotRegressionTest extends OpMode {
@@ -28,7 +25,7 @@ public class StarterBotRegressionTest extends OpMode {
     public void init(){
         // Initializing Modules
         drive = new Mecanum(hardwareMap, "frontRight", "backRight", "frontLeft", "backLeft");
-        intake = new Intake(hardwareMap, "intake");
+        intake = new MotorIntake(hardwareMap, "intake");
         transition = new ServoTransition(hardwareMap, "transition");
         shooter = new Flywheel(hardwareMap, "outtake");
         limelight = new LimelightModule(hardwareMap, "limelight");

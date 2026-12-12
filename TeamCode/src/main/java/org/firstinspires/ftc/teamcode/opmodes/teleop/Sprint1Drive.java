@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.opmodes.teleop;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.robot_modules.Intake;
+import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.Module;
 import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.drive.Mecanum;
@@ -19,7 +19,7 @@ public class Sprint1Drive extends OpMode {
     @Override
     public void init(){
         drive = new Mecanum(hardwareMap, "frontRight", "backRight", "frontLeft", "backLeft");
-        intake = new Intake(hardwareMap, "intake");
+        intake = new MotorIntake(hardwareMap, "intake");
         transition = new MotorTransition(hardwareMap, "transitionMotor");
         shooter = new SimpleShooter(hardwareMap, "shooter");
         limelight = new LimelightModule(hardwareMap, "limelight");

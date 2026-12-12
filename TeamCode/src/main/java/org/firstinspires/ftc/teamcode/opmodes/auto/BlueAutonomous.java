@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
-import static com.pedropathing.api.Paths.*;
 import com.pedropathing.api.Paths;
 
 import com.pedropathing.api.PoseFactory;
@@ -11,12 +10,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
-import org.firstinspires.ftc.teamcode.robot_modules.Intake;
-import org.firstinspires.ftc.teamcode.robot_modules.Module;
-import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
+import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.flowers.DeployableRamp;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.AdjustableOuttake;
-import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.MotorTransition;
 
 @Autonomous (name = "Blue Auto")
@@ -29,7 +25,7 @@ public class BlueAutonomous extends OpMode {
     boolean forwards = true;
     boolean backwards = false;
     public Boolean[] directions = {forwards, backwards};
-    Intake intake;
+    MotorIntake motorIntake;
 
     DeployableRamp deployableRamp;
 
@@ -99,14 +95,14 @@ public class BlueAutonomous extends OpMode {
                 break;
             case COLLECT_CORNER:
                 if (!follower.isBusy()) {
-                    intake.run(true);
+                    motorIntake.run(true);
                     follower.follow(collectCorner());
                     pathState = pathState.MOVE_TO_GOAL1;
                 }
                 break;
             case MOVE_TO_GOAL1:
                 if (!follower.isBusy()) {
-                    intake.stop();
+                    motorIntake.stop();
                     motorTransition.run(directions);
                     follower.follow(moveToGoal1());
                     pathState = pathState.COLLECT_FLOWER1;
@@ -116,7 +112,7 @@ public class BlueAutonomous extends OpMode {
                 if (!follower.isBusy()) {
                     motorTransition.stop();
                     deployableRamp.run(true);
-                    intake.run(true);
+                    motorIntake.run(true);
                     follower.follow(collectFlower());
                     pathState = pathState.MOVE_TO_GOAL2;
                 }
@@ -124,7 +120,7 @@ public class BlueAutonomous extends OpMode {
             case MOVE_TO_GOAL2:
                 if (!follower.isBusy()) {
                     deployableRamp.stop();
-                    intake.stop();
+                    motorIntake.stop();
                     motorTransition.run(directions);
                     follower.follow(moveToGoal2());
                     pathState = pathState.PARK;
@@ -146,7 +142,7 @@ public class BlueAutonomous extends OpMode {
         pathState = pathState.START_AUTO;
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
-        intake = new Intake(hardwareMap, "intake");
+        motorIntake = new MotorIntake(hardwareMap, "intake");
         deployableRamp = new DeployableRamp(hardwareMap, "ramp");
         motorTransition = new MotorTransition(hardwareMap, "transitionMotor");
         adjustableOuttake = new AdjustableOuttake(hardwareMap, "flywheel", "hood", "gap", "yaw", "limelight");

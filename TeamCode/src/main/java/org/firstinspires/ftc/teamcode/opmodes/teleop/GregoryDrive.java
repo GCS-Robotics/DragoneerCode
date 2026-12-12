@@ -3,13 +3,12 @@ package org.firstinspires.ftc.teamcode.opmodes.teleop;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.robot_modules.Intake;
+import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.Module;
 import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
 import org.firstinspires.ftc.teamcode.robot_modules.drive.Mecanum;
 import org.firstinspires.ftc.teamcode.robot_modules.flowers.DeployableRamp;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.AdjustableOuttakeManual;
-import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.MotorTransition;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
@@ -25,7 +24,7 @@ public class GregoryDrive extends OpMode {
     @Override
     public void init() {
         drive = new Mecanum(hardwareMap, "frontRight", "backRight", "frontLeft", "backLeft");
-        intake = new Intake(hardwareMap, "intake");
+        intake = new MotorIntake(hardwareMap, "intake");
         deployableRamp = new DeployableRamp(hardwareMap, "ramp");
         adjustableOuttake = new AdjustableOuttakeManual(hardwareMap, "flywheel", "hood", "gap", "yaw", "limelight");
         motorTransition = new MotorTransition(hardwareMap, "transitionMotor");

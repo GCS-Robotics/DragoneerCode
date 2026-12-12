@@ -5,9 +5,9 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
-public class Intake extends RunModule<Boolean> {
+public class MotorIntake extends RunModule<Boolean> {
     DcMotor motor;
-    public Intake(HardwareMap hardwareMap, String name){
+    public MotorIntake(HardwareMap hardwareMap, String name){
         motor = hardwareMap.get(DcMotor.class, name);
     }
     @Override

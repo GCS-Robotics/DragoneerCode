@@ -24,15 +24,15 @@ public class Constants {
         c.backRightName.set("backRight");
         c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
-        c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
+        c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
         c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
     });
 
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(6.176118024690884);
-        c.yPodOffset.set(-0.8873819366214784);
+        c.xPodOffset.set(4.170247175562101);
+        c.yPodOffset.set(4.238037650040755);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);
@@ -40,27 +40,27 @@ public class Constants {
     });
     public static ForesightConfig foresightConfig = new ForesightConfig(
             c -> {
-                Controller primaryTranslationalForward = Controller.proportional(0.30525285967615395);
-                Controller secondaryTranslationalForward = Controller.proportional(0.11278277514370781);
-                Controller primaryTranslationalLateral = Controller.proportional(0.4272016551868698);
-                Controller secondaryTranslationalLateral = Controller.proportional(0.15783959655308802);
+                Controller primaryTranslationalForward = Controller.proportional(0.2453831533139079);
+                Controller secondaryTranslationalForward = Controller.proportional(0.09066251839087487);
+                Controller primaryTranslationalLateral = Controller.proportional(0.7731120851138961);
+                Controller secondaryTranslationalLateral = Controller.proportional(0.28564425751420774);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
 
-                c.coast.set(Controller.proportionalFeedforward(0.01701536426117178));
-                c.brake.set(Controller.proportionalFeedforward(0.014463059621996012));
+                c.coast.set(Controller.proportionalFeedforward(0.01946368734792505));
+                c.brake.set(Controller.proportionalFeedforward(0.01654413424573629));
 
-                c.headingFeedback.set(Controller.proportional(6.199159141099469));
-                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.060252252154193046, 0.00331689283605984));
+                c.headingFeedback.set(Controller.proportional(3.622686767169486));
+                c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04546762684564831, 0.00826590273585401));
 
-                c.linearBrakeCoefficients.set(Matrix.diag(0.08083367288445917, 0.08596194384947067));
-                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0011326872307646438, 9.579294569772255E-4));
+                c.linearBrakeCoefficients.set(Matrix.diag(0.06124878509019496, 0.03371371398258252));
+                c.quadraticBrakeCoefficients.set(Matrix.diag(0.0022613435612708678, 0.002613773383403205));
 
-                c.maxAchievableForwardVelocity.set(62.79898220269784);
-                c.maxAchievableStrafeVelocity.set(51.923263929396725);
-                c.naturalForwardDeceleration.set(37.32085254617852);
-                c.naturalStrafeDeceleration.set(69.79569089324349);
+                c.maxAchievableForwardVelocity.set(54.96064669717447);
+                c.maxAchievableStrafeVelocity.set(38.890998789316036);
+                c.naturalForwardDeceleration.set(35.39237623644977);
+                c.naturalStrafeDeceleration.set(67.68618759390964);
             }
     );
     public static Follower create(HardwareMap h) {

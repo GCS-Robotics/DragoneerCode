@@ -87,7 +87,7 @@ public class TuningConfig {
      * Converted to ticks/sec internally using TICKS_PER_REV:
      *   ticks/sec = (TARGET_RPM * TICKS_PER_REV) / 60.0
      */
-    public static double TARGET_RPM = 3000;
+    public static double TARGET_RPM = 4000;
 
     /**
      * Relay deadband for the velocity tuner in RPM.

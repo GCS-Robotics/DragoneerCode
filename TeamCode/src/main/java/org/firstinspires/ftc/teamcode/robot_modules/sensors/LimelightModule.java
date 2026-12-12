@@ -88,10 +88,7 @@ public class LimelightModule extends Module<Boolean> {
             return speed;
         }
 
-        speed = (-72400.3868 * Math.pow(getDistance(), 3))
-                + (142840.287 * Math.pow(getDistance(), 2))
-                - (92160.4303 * getDistance())
-                + 22318.9886;
+        speed = 2418.52558 * Math.pow(distance, 0.213032);
 
         return speed;
     }

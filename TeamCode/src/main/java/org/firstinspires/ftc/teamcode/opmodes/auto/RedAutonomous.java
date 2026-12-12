@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.flowers.DeployableRamp;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.AdjustableOuttake;
+import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.MotorTransition;
 
 @Autonomous (name = "Red Auto")
@@ -30,7 +31,7 @@ public class RedAutonomous extends OpMode {
 
     MotorTransition motorTransition;
 
-    AdjustableOuttake adjustableOuttake;
+    Flywheel outtake;
 
     private final Pose start = poseFactory.of(56, 8, 90);
     private final Pose startAuto = poseFactory.of(56.724, 12.8304, 90);
@@ -87,7 +88,7 @@ public class RedAutonomous extends OpMode {
         switch(pathState) {
             case START_AUTO:
                 if (!follower.isBusy()) {
-                    adjustableOuttake.run(true);
+                    outtake.run(true);
                     follower.follow(startAuto());
                     pathState = pathState.COLLECT_CORNER;
                 }
@@ -132,7 +133,7 @@ public class RedAutonomous extends OpMode {
                 }
                 break;
             case DONE:
-                adjustableOuttake.stop();
+                outtake.stop();
                 break;
         }
     }
@@ -145,7 +146,7 @@ public class RedAutonomous extends OpMode {
         motorIntake = new MotorIntake(hardwareMap, "intake");
         deployableRamp = new DeployableRamp(hardwareMap, "deployableRamp");
         motorTransition = new MotorTransition(hardwareMap, "transition");
-        adjustableOuttake = new AdjustableOuttake(hardwareMap, "flywheel", "hood", "gap", "yaw", "limelight");
+        outtake = new Flywheel(hardwareMap, "Outtake");
     }
 
     @Override

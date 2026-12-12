@@ -55,7 +55,7 @@ public class TuningConfig {
     public static int CYCLES_TO_IGNORE = 2;
 
     /** Relay test safety timeout in seconds. */
-    public static double RELAY_TEST_TIMEOUT_S = 120.0;
+    public static double RELAY_TEST_TIMEOUT_S = 30;
 
     // ---- Position tuner -------------------------------------------------
 
@@ -87,7 +87,7 @@ public class TuningConfig {
      * Converted to ticks/sec internally using TICKS_PER_REV:
      *   ticks/sec = (TARGET_RPM * TICKS_PER_REV) / 60.0
      */
-    public static double TARGET_RPM = 4000;
+    public static double TARGET_RPM = 3000;
 
     /**
      * Relay deadband for the velocity tuner in RPM.

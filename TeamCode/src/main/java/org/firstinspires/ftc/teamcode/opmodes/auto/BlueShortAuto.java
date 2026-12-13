@@ -1,42 +1,25 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
 import com.pedropathing.api.Paths;
-
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.Scheduler;
-import static com.pedropathing.ivy.Scheduler.schedule;
-import static com.pedropathing.ivy.commands.Commands.*;
-import static com.pedropathing.ivy.groups.Groups.sequential;
-import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
-import org.firstinspires.ftc.teamcode.robot_modules.flowers.DeployableRamp;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
-import org.firstinspires.ftc.teamcode.robot_modules.transition.MotorTransition;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @Autonomous(name = "Blue Auto Short")
 public class BlueShortAuto extends OpMode {
 
     private Follower follower;
-    boolean forwards = true;
-    boolean backwards = false;
-    public Boolean[] directions = {forwards, backwards};
-    MotorIntake motorIntake;
-
-    ServoTransition servoTransition;
-
-    Flywheel outtake;
-
-
+    private MotorIntake motorIntake;
+    private ServoTransition servoTransition;
+    private Flywheel outtake;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -44,6 +27,8 @@ public class BlueShortAuto extends OpMode {
     private final Pose shooting = poseFactory.of(82.8933, 13.0373, 270);
     private final Pose parkingStart = poseFactory.of(82.8933, 13.0373, 270);
     private final Pose parking = poseFactory.of(131.2674, 27.8484, 270);
+
+    private double stateTimerStart = -1.0;
 
     public Path shooting() {
         return Paths.line(start, shooting).linear(start, shooting);
@@ -53,56 +38,92 @@ public class BlueShortAuto extends OpMode {
         return Paths.line(parkingStart, parking).linear(parkingStart, parking);
     }
 
-
-    public enum pathState {
-        SHOOTING,
+    public enum PathState {
+        MOVE_TO_SHOOT,
+        SPIN_UP_WAIT,
+        FEED_AND_WAIT,
         PARKING,
         DONE
     }
 
-    pathState pathState;
+    private PathState pathState;
+
+    private void startTimer() {
+        stateTimerStart = getRuntime();
+    }
+
+    private boolean elapsedSeconds(double seconds) {
+        return stateTimerStart >= 0 && (getRuntime() - stateTimerStart) >= seconds;
+    }
+
+    private void resetTimer() {
+        stateTimerStart = -1.0;
+    }
+
     public void statePathUpdate() {
-        switch(pathState) {
-            case SHOOTING:
+        switch (pathState) {
+            case MOVE_TO_SHOOT:
+                outtake.run(true);
+                follower.follow(shooting());
+                resetTimer();
+                pathState = PathState.SPIN_UP_WAIT;
+                break;
+
+            case SPIN_UP_WAIT:
                 if (!follower.isBusy()) {
-                    outtake.run(true);
-                    follower.follow(shooting());
-                    waitMs(8000);
-                    servoTransition.run(new Boolean[]{true,false});
-                    waitMs(3000);
-                    pathState = pathState.PARKING;
+                    if (stateTimerStart < 0) {
+                        startTimer();
+                    }
+                    // 8000 ms = 8.0 seconds
+                    if (elapsedSeconds(8.0)) {
+                        startTimer();
+                        pathState = PathState.FEED_AND_WAIT;
+                    }
                 }
                 break;
-            case PARKING:
-                if (!follower.isBusy()) {
-                    servoTransition.stop();
+
+            case FEED_AND_WAIT:
+                // 3000 ms = 3.0 seconds
+                if (elapsedSeconds(3.0)) {
+                    servoTransition.run(new Boolean[]{true, false});
                     follower.follow(parking());
                     outtake.stop();
-                    pathState = pathState.DONE;
+                    resetTimer();
+                    pathState = PathState.PARKING;
                 }
                 break;
+
+            case PARKING:
+                servoTransition.stop();
+                if (!follower.isBusy()) {
+                    pathState = PathState.DONE;
+                }
+                break;
+
             case DONE:
                 break;
         }
     }
 
-
     @Override
     public void init() {
-        pathState = pathState.SHOOTING;
+        pathState = PathState.MOVE_TO_SHOOT;
+        resetTimer();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         motorIntake = new MotorIntake(hardwareMap, "intake");
         servoTransition = new ServoTransition(hardwareMap, "transition");
-        outtake = new Flywheel(hardwareMap, "Outtake");
+        outtake = new Flywheel(hardwareMap, "outtake");
     }
+
     @Override
     public void loop() {
-        if (pathState == pathState.SHOOTING){
+        if (pathState == PathState.MOVE_TO_SHOOT || pathState == PathState.SPIN_UP_WAIT || pathState == PathState.FEED_AND_WAIT) {
             outtake.run(true);
         }
         follower.update();
         statePathUpdate();
+        telemetry.addData("State", pathState);
+        telemetry.update();
     }
 }
-

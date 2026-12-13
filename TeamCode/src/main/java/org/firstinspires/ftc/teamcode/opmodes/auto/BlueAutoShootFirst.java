@@ -104,7 +104,7 @@ public class BlueAutoShootFirst extends OpMode {
             case FEED_AND_WAIT:
 
                 // Continuously run transition servo
-                servoTransition.run(new Boolean[]{true, false});
+                servoTransition.run(new Boolean[]{false, true});
 
                 outtake.run(true);
 

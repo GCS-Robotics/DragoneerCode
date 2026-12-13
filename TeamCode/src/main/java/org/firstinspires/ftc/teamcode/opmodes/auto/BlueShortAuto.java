@@ -1,3 +1,4 @@
+
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
 import com.pedropathing.api.Paths;
@@ -35,7 +36,8 @@ public class BlueShortAuto extends OpMode {
     }
 
     public Path parking() {
-        return Paths.line(parkingStart, parking).linear(parkingStart, parking);
+        return Paths.line(parkingStart, parking)
+                .linear(parkingStart, parking);
     }
 
     public enum PathState {
@@ -53,7 +55,8 @@ public class BlueShortAuto extends OpMode {
     }
 
     private boolean elapsedSeconds(double seconds) {
-        return stateTimerStart >= 0 && (getRuntime() - stateTimerStart) >= seconds;
+        return stateTimerStart >= 0
+                && (getRuntime() - stateTimerStart) >= seconds;
     }
 
     private void resetTimer() {
@@ -61,69 +64,140 @@ public class BlueShortAuto extends OpMode {
     }
 
     public void statePathUpdate() {
+
         switch (pathState) {
+
             case MOVE_TO_SHOOT:
+
+                // Start flywheel
                 outtake.run(true);
+
+                // Move to shooting position
                 follower.follow(shooting());
+
                 resetTimer();
+
                 pathState = PathState.SPIN_UP_WAIT;
+
                 break;
 
             case SPIN_UP_WAIT:
+
+                // Keep flywheel running
+                outtake.run(true);
+
+                // Wait until robot reaches shooting position
                 if (!follower.isBusy()) {
+
                     if (stateTimerStart < 0) {
                         startTimer();
                     }
-                    // 8000 ms = 8.0 seconds
+
+                    // Wait 8 seconds for flywheel spin-up
                     if (elapsedSeconds(8.0)) {
+
                         startTimer();
+
                         pathState = PathState.FEED_AND_WAIT;
                     }
                 }
+
                 break;
 
             case FEED_AND_WAIT:
-                // 3000 ms = 3.0 seconds
+
+                // Continuously run transition servo
+                servoTransition.run(new Boolean[]{true, false});
+
+                // Keep flywheel running
+                outtake.run(true);
+
+                // Feed for 3 seconds
                 if (elapsedSeconds(3.0)) {
-                    servoTransition.run(new Boolean[]{true, false});
-                    follower.follow(parking());
+
+                    // Stop transition
+                    servoTransition.stop();
+
+                    // Stop flywheel
                     outtake.stop();
+
+                    // Start parking path
+                    follower.follow(parking());
+
                     resetTimer();
+
                     pathState = PathState.PARKING;
                 }
+
                 break;
 
             case PARKING:
+
+                // Ensure transition stays stopped
                 servoTransition.stop();
+
                 if (!follower.isBusy()) {
                     pathState = PathState.DONE;
                 }
+
                 break;
 
             case DONE:
+
+                // Ensure all mechanisms are stopped
+                servoTransition.stop();
+                outtake.stop();
+
                 break;
         }
     }
 
     @Override
     public void init() {
+
         pathState = PathState.MOVE_TO_SHOOT;
+
         resetTimer();
+
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
+
         motorIntake = new MotorIntake(hardwareMap, "intake");
+
         servoTransition = new ServoTransition(hardwareMap, "transition");
+
         outtake = new Flywheel(hardwareMap, "outtake");
     }
 
     @Override
     public void loop() {
-        if (pathState == PathState.MOVE_TO_SHOOT || pathState == PathState.SPIN_UP_WAIT || pathState == PathState.FEED_AND_WAIT) {
-            outtake.run(true);
-        }
+
+        // Update Pedro Pathing
         follower.update();
+
+        // Update autonomous state machine
         statePathUpdate();
+
+        // Telemetry
         telemetry.addData("State", pathState);
+        telemetry.addData("Follower Busy", follower.isBusy());
+
+        if (stateTimerStart >= 0) {
+            telemetry.addData(
+                    "State Timer",
+                    getRuntime() - stateTimerStart
+            );
+        } else {
+            telemetry.addData("State Timer", "Not Started");
+        }
+
         telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+
+        servoTransition.stop();
+        outtake.stop();
     }
 }

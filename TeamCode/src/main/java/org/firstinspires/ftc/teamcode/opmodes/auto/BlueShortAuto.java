@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.flowers.DeployableRamp;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.MotorTransition;
+import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @Autonomous(name = "Blue Auto Short")
 public class BlueShortAuto extends OpMode {
@@ -31,7 +32,7 @@ public class BlueShortAuto extends OpMode {
     public Boolean[] directions = {forwards, backwards};
     MotorIntake motorIntake;
 
-    MotorTransition motorTransition;
+    ServoTransition servoTransition;
 
     Flywheel outtake;
 
@@ -39,10 +40,10 @@ public class BlueShortAuto extends OpMode {
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    private final Pose start = poseFactory.of(82.8933, 8.4137, 90);
-    private final Pose shooting = poseFactory.of(82.8933, 13.0373, 90);
-    private final Pose parkingStart = poseFactory.of(82.8933, 13.0373, 90);
-    private final Pose parking = poseFactory.of(131.2674, 27.8484, 90);
+    private final Pose start = poseFactory.of(82.8933, 8.4137, 270);
+    private final Pose shooting = poseFactory.of(82.8933, 13.0373, 270);
+    private final Pose parkingStart = poseFactory.of(82.8933, 13.0373, 270);
+    private final Pose parking = poseFactory.of(131.2674, 27.8484, 270);
 
     public Path shooting() {
         return Paths.line(start, shooting).linear(start, shooting);
@@ -67,14 +68,14 @@ public class BlueShortAuto extends OpMode {
                     outtake.run(true);
                     follower.follow(shooting());
                     waitMs(8000);
-                    motorTransition.run(new Boolean[]{true,false});
+                    servoTransition.run(new Boolean[]{true,false});
                     waitMs(3000);
                     pathState = pathState.PARKING;
                 }
                 break;
             case PARKING:
                 if (!follower.isBusy()) {
-                    motorTransition.stop();
+                    servoTransition.stop();
                     follower.follow(parking());
                     outtake.stop();
                     pathState = pathState.DONE;
@@ -92,10 +93,9 @@ public class BlueShortAuto extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         motorIntake = new MotorIntake(hardwareMap, "intake");
-        motorTransition = new MotorTransition(hardwareMap, "transition");
+        servoTransition = new ServoTransition(hardwareMap, "transition");
         outtake = new Flywheel(hardwareMap, "Outtake");
     }
-
     @Override
     public void loop() {
         if (pathState == pathState.SHOOTING){

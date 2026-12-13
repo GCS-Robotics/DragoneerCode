@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.testing;
 
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+@Disabled
 @TeleOp(name = "Figure Out Hardware Map", group = "Testing")
 public class FigureOutHardwareMap extends LinearOpMode {
     DcMotor[] motors = new DcMotor[8];

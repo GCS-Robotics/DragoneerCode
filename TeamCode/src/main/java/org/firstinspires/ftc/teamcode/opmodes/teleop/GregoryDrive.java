@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -13,6 +14,7 @@ import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.MotorTransition;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
+@Disabled
 @TeleOp (name = "gregDrive")
 public class GregoryDrive extends OpMode {
     public RunModule drive, intake, deployableRamp, adjustableOuttake, motorTransition, servoLeft, servoRight;

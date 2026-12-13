@@ -1,10 +1,12 @@
 package org.firstinspires.ftc.teamcode.testing;
 
 import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.pedropathing.utils.Timer;
 
+@Disabled
 @TeleOp
 public class PedroExampleAuto extends OpMode {
 

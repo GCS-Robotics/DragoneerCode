@@ -52,7 +52,7 @@ public class TuningConfig {
     public static int CYCLES_TO_COLLECT = 50;
 
     /** Number of initial settling cycles to discard before averaging. */
-    public static int CYCLES_TO_IGNORE = 2;
+    public static int CYCLES_TO_IGNORE = 8;
 
     /** Relay test safety timeout in seconds. */
     public static double RELAY_TEST_TIMEOUT_S = 120;
@@ -87,7 +87,7 @@ public class TuningConfig {
      * Converted to ticks/sec internally using TICKS_PER_REV:
      *   ticks/sec = (TARGET_RPM * TICKS_PER_REV) / 60.0
      */
-    public static double TARGET_RPM = 4000;
+    public static double TARGET_RPM = 3000;
 
     /**
      * Relay deadband for the velocity tuner in RPM.

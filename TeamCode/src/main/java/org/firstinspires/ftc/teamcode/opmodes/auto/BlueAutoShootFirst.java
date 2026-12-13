@@ -1,5 +1,5 @@
-package org.firstinspires.ftc.teamcode.opmodes.auto;
 
+package org.firstinspires.ftc.teamcode.opmodes.auto;
 
 import com.pedropathing.api.Paths;
 import com.pedropathing.api.PoseFactory;
@@ -22,25 +22,24 @@ public class BlueAutoShootFirst extends OpMode {
     private ServoTransition servoTransition;
     private Flywheel outtake;
 
-
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(83.4105, 133.5709, 90);
     private final Pose shooting = poseFactory.of(83.4105, 130.1265, 90);
     private final Pose parkingStart = poseFactory.of(83.4105, 130.1265, 90);
     private final Pose parking = poseFactory.of(132.9224, 46.8805, 90);
-    private final Pose parkingControl1 = poseFactory.of(119.3187, 93.8612, 0);
+    private final Pose parkingControl1 = poseFactory.of(119.3187, 93.8612, 90);
 
     public Path shooting() {
         return Paths.line(start, shooting).linear(start, shooting);
     }
 
     public Path parking() {
-        return Paths.curve(parkingStart, parkingControl1, parking).linear(parkingStart, parking);
+        return Paths.curve(parkingStart, parkingControl1, parking)
+                .linear(parkingStart, parking);
     }
 
     private double stateTimerStart = -1.0;
-
 
     public enum PathState {
         MOVE_TO_SHOOT,
@@ -57,7 +56,8 @@ public class BlueAutoShootFirst extends OpMode {
     }
 
     private boolean elapsedSeconds(double seconds) {
-        return stateTimerStart >= 0 && (getRuntime() - stateTimerStart) >= seconds;
+        return stateTimerStart >= 0
+                && (getRuntime() - stateTimerStart) >= seconds;
     }
 
     private void resetTimer() {
@@ -65,72 +65,128 @@ public class BlueAutoShootFirst extends OpMode {
     }
 
     public void statePathUpdate() {
+
         switch (pathState) {
+
             case MOVE_TO_SHOOT:
+
                 outtake.run(true);
+
                 follower.follow(shooting());
+
                 resetTimer();
+
                 pathState = PathState.SPIN_UP_WAIT;
+
                 break;
 
             case SPIN_UP_WAIT:
+
+                outtake.run(true);
+
                 if (!follower.isBusy()) {
+
                     if (stateTimerStart < 0) {
                         startTimer();
                     }
-                    // 8000 ms = 8.0 seconds
+
+                    // Wait 2 seconds for flywheel spin-up
                     if (elapsedSeconds(2.0)) {
+
                         startTimer();
+
                         pathState = PathState.FEED_AND_WAIT;
                     }
                 }
+
                 break;
 
             case FEED_AND_WAIT:
-                // 3000 ms = 3.0 seconds
+
+                // Continuously run transition servo
+                servoTransition.run(new Boolean[]{true, false});
+
+                outtake.run(true);
+
+                // Feed for 3 seconds
                 if (elapsedSeconds(3.0)) {
-                    servoTransition.run(new Boolean[]{true, false});
-                    follower.follow(parking());
+
+                    servoTransition.stop();
+
                     outtake.stop();
+
+                    follower.follow(parking());
+
                     resetTimer();
+
                     pathState = PathState.PARKING;
                 }
+
                 break;
 
             case PARKING:
+
+                // Ensure mechanisms remain stopped
                 servoTransition.stop();
+
                 if (!follower.isBusy()) {
                     pathState = PathState.DONE;
                 }
+
                 break;
 
             case DONE:
+
+                servoTransition.stop();
+                outtake.stop();
+
                 break;
         }
     }
 
     @Override
     public void init() {
+
         pathState = PathState.MOVE_TO_SHOOT;
+
         resetTimer();
+
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
+
         motorIntake = new MotorIntake(hardwareMap, "intake");
+
         servoTransition = new ServoTransition(hardwareMap, "transition");
+
         outtake = new Flywheel(hardwareMap, "outtake");
     }
 
     @Override
     public void loop() {
-        if (pathState == PathState.MOVE_TO_SHOOT || pathState == PathState.SPIN_UP_WAIT || pathState == PathState.FEED_AND_WAIT) {
-            outtake.run(true);
-        }
-        if (getRuntime() > 2) {
-            servoTransition.run(new Boolean[] {true, false});
-        }
+
+        // Update Pedro Pathing
         follower.update();
+
+        // Update autonomous state machine
         statePathUpdate();
+
+        // Telemetry
         telemetry.addData("State", pathState);
+        telemetry.addData("Follower Busy", follower.isBusy());
+
+        if (stateTimerStart >= 0) {
+            telemetry.addData("State Timer",
+                    getRuntime() - stateTimerStart);
+        } else {
+            telemetry.addData("State Timer", "Not Started");
+        }
+
         telemetry.update();
+    }
+
+    @Override
+    public void stop() {
+        servoTransition.stop();
+        outtake.stop();
     }
 }

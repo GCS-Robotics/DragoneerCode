@@ -15,9 +15,9 @@ import org.firstinspires.ftc.teamcode.robot_modules.RunModule;
 public class FlywheelManual extends RunModule<Boolean> {
     DcMotorEx flywheel;
     private final int TICKS_PER_REV = 28;
-    private double[] pidf = new double[]{0.01174, 0, 0.00193, 0.000375};
+    private double[] pidf = new double[]{0.02221, 0, 0.00126, 0.000388};
     PIDFController launchControls;
-    private int targetRPM = 2700;
+    private int targetRPM = 2850;
     private final int TARGET_LEEWAY = 10;
 
     public FlywheelManual(HardwareMap hardwareMap, String name) {

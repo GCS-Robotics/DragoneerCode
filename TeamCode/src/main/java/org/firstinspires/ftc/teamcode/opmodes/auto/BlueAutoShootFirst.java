@@ -92,7 +92,7 @@ public class BlueAutoShootFirst extends OpMode {
                     }
 
                     // Wait 2 seconds for flywheel spin-up
-                    if (elapsedSeconds(2.0)) {
+                    if (elapsedSeconds(5.0)) {
 
                         startTimer();
 

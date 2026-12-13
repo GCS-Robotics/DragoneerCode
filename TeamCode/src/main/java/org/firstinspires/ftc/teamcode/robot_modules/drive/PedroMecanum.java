@@ -15,7 +15,7 @@ public class PedroMecanum extends Drive<Gamepad> {
     public PedroMecanum(HardwareMap hardwareMap){
         follower = Constants.create(hardwareMap);
         assert follower != null;
-        follower.setPose(PoseStorage.pose());
+        follower.setPose(new Pose(0, 0, 0));
     }
     @Override
     public void run(Gamepad gamepad) {

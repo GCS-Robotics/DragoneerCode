@@ -13,6 +13,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.FlywheelManual;
+import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @Autonomous(name = "Red Auto Shoot First")
@@ -91,7 +92,7 @@ public class RedAutoShootFirst extends OpMode {
                     }
 
                     // Wait 2 seconds for flywheel spin-up
-                    if (elapsedSeconds(2.0)) {
+                    if (elapsedSeconds(5.0)) {
 
                         startTimer();
 

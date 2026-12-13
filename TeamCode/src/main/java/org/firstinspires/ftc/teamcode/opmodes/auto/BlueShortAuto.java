@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
+import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @Autonomous(name = "Blue Auto Short")
@@ -21,6 +22,8 @@ public class BlueShortAuto extends OpMode {
     private MotorIntake motorIntake;
     private ServoTransition servoTransition;
     private Flywheel outtake;
+    private LimelightModule limelight;
+
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -163,6 +166,8 @@ public class BlueShortAuto extends OpMode {
         follower.setPose(start);
 
         motorIntake = new MotorIntake(hardwareMap, "intake");
+
+        limelight = new LimelightModule(hardwareMap, "limelight");
 
         servoTransition = new ServoTransition(hardwareMap, "transition");
 

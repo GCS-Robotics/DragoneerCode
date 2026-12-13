@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
+import org.firstinspires.ftc.teamcode.robot_modules.sensors.LimelightModule;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @Autonomous(name = "Red Auto Short")
@@ -21,6 +22,7 @@ public class RedAutoShort extends OpMode {
     private MotorIntake motorIntake;
     private ServoTransition servoTransition;
     private Flywheel outtake;
+    private LimelightModule limelight;
 
 
 
@@ -147,7 +149,7 @@ public class RedAutoShort extends OpMode {
 
     @Override
     public void init() {
-
+        limelight = new LimelightModule(hardwareMap, "limelight");
         pathState = PathState.MOVE_TO_SHOOT;
 
         resetTimer();

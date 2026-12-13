@@ -12,6 +12,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot_modules.MotorIntake;
 import org.firstinspires.ftc.teamcode.robot_modules.outtake.Flywheel;
+import org.firstinspires.ftc.teamcode.robot_modules.outtake.FlywheelManual;
 import org.firstinspires.ftc.teamcode.robot_modules.transition.ServoTransition;
 
 @Autonomous(name = "Red Auto Shoot First")
@@ -20,7 +21,7 @@ public class RedAutoShootFirst extends OpMode {
     private Follower follower;
     private MotorIntake motorIntake;
     private ServoTransition servoTransition;
-    private Flywheel outtake;
+    private FlywheelManual outtake;
 
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
@@ -157,7 +158,7 @@ public class RedAutoShootFirst extends OpMode {
 
         servoTransition = new ServoTransition(hardwareMap, "transition");
 
-        outtake = new Flywheel(hardwareMap, "outtake");
+        outtake = new FlywheelManual(hardwareMap, "outtake");
     }
 
     @Override

@@ -17,7 +17,7 @@ public class FlywheelManual extends RunModule<Boolean> {
     private final int TICKS_PER_REV = 28;
     private double[] pidf = new double[]{0.01174, 0, 0.00193, 0.000375};
     PIDFController launchControls;
-    private int targetRPM = 2000;
+    private int targetRPM = 2700;
     private final int TARGET_LEEWAY = 10;
 
     public FlywheelManual(HardwareMap hardwareMap, String name) {
